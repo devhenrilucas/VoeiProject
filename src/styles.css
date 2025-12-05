@@ -1,0 +1,33 @@
+* {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+    padding: 0;
+    margin: 0;
+}
+
+html {
+    font-size: 62.5%;
+    font-family: "Inter";
+
+}
+
+body {
+    background: linear-gradient(135deg, #e7f1ff, #fdeeee);
+    font-family: "Inter";
+}
+
+:root {
+    --dark-blue: #344256;
+    --error-color: #EF5350;
+    --sucess-color: #20f391;
+}
+
+.error {
+   color: var(--error-color);
+   font-size: 1.2rem;
+}
+
+.succes {
+    color: var(--sucess-color);
+    font-size: 1.2rem;
+}

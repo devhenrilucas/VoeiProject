@@ -1,0 +1,15 @@
+a {
+    font-size: 1.4rem;
+}
+.nav-link {
+    color: #344256;
+    cursor: pointer;
+}
+
+.nav-link:hover {
+    color: #179aee;
+}
+
+.navbar {
+    border: 1px solid #3333;
+}

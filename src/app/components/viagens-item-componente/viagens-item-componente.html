@@ -1,0 +1,17 @@
+<div class="viagem-div">
+    <div class="viagem-alinhamento">
+        <h3>{{viagem.titulo}}</h3>
+        <div>
+        @if(!selecionou) {
+            <button class="btn-selecionar" (click)="alterarViagem(viagem)">Selecionar</button><br>
+        } @else {
+            <button class="btn-edicao" (click)="alterarViagem(viagem)">Em edição</button>
+        }
+        <button class="botao-excluir" (click)="excluirViagem(viagem)">Excluir</button>
+        </div>
+    </div>
+
+    <p>{{viagem.descricao}}</p>
+    <p>{{viagem.pais}}</p>
+    <p>{{viagem.precoPorPessoa}}</p>
+</div>

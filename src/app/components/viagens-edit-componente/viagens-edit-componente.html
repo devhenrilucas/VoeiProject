@@ -1,0 +1,143 @@
+@if(exibirFormAlterar) {
+<button class="btn-fechar " (click)="clicarBtn()">Fechar</button>
+} @else {
+<button class="btn-editar" (click)="clicarBtn()">
+  Editar</button>
+}
+
+@if(exibirFormAlterar) {
+<form (ngSubmit)="salvarViagem()">
+  <div class="mb-2">
+    <label for="titulo">Viagem: </label>
+    <input
+      type="text"
+      name="titulo"
+      class="form-control"
+      placeholder="Nova Viagem"
+      id="titulo"
+      [(ngModel)]="viagemEscolhida.titulo"
+    />
+  </div>
+
+  <div class="mb-2">
+    <label for="pais">País: </label>
+    <input
+      type="text"
+      name="pais"
+      class="form-control"
+      id="pais"
+      [(ngModel)]="viagemEscolhida.pais"
+    />
+  </div>
+
+  <div class="mb-2">
+    <label for="cidade">Cidade: </label>
+    <input
+      type="text"
+      name="cidade"
+      class="form-control"
+      id="cidade"
+      [(ngModel)]="viagemEscolhida.cidade"
+    />
+  </div>
+
+  <div class="mb-2">
+    <label for="categoria">Categoria: </label>
+    <select
+      name="categoria"
+      id="categoria"
+      class="form-select"
+      [(ngModel)]="viagemEscolhida.categoria"
+    >
+      <option value="">Selecione a categoria da viagem</option>
+      <option value="Montanha">Montanha</option>
+      <option value="Cidade">Cidade</option>
+      <option value="Passeio">Passeio</option>
+      <option value="Cultural">Cultural</option>
+      <option value="Aventura">Aventura</option>
+      <option value="Esqui">Esqui</option>
+      <option value="Gastronomia">Gastronomia</option>
+    </select>
+  </div>
+
+  <div class="mb-2">
+    <label for="descricao">Descrição da Viagem: </label>
+    <input
+      type="text"
+      name="descricao"
+      class="form-control"
+      id="descricao"
+      [(ngModel)]="viagemEscolhida.descricao"
+    />
+  </div>
+
+  <div class="mb-2">
+    <label for="imagemUrl">Imagem: </label>
+    <input
+      type="file"
+      class="form-control"
+      id="imagemUrl"
+      (change)="onFileSelect($event)"
+      accept="image/*"
+    />
+  </div>
+
+  <div class="mb-2">
+    <label for="precoPorPessoa">Preço por Pessoa: </label>
+    <input
+      appCurrency
+      placeholder="Preço por Pessoa"
+      type="text"
+      name="precoPorPessoa"
+      id="precoPorPessoa"
+      class="form-control"
+      [(ngModel)]="viagemEscolhida.precoPorPessoa"
+    />
+  </div>
+
+  <div class="mb-2">
+    <label for="duracaoDias">Duração da Viagem: </label>
+    <input
+      type="number"
+      name="duracaoDias"
+      id="duracaoDias"
+      class="form-control"
+      min="3"
+      required
+      [(ngModel)]="viagemEscolhida.duracaoDias"
+    />
+  </div>
+
+  <div class="mb-2">
+    <label for="avaliacao">Avaliação da Viagem: </label>
+    <input
+      type="number"
+      name="avaliacao"
+      id="avaliacao"
+      max="5"
+      class="form-control"
+      [(ngModel)]="viagemEscolhida.avaliacao"
+    />
+  </div>
+
+  <div class="mb-2">
+    <label for="tag">Qual a Tag? </label>
+    <select name="tag" id="tag" class="form-select" [(ngModel)]="viagemEscolhida.tag">
+      <option value="">Selecione a tag da viagem</option>
+      <option value="Montanha">Montanha</option>
+      <option value="Cidade">Cidade</option>
+      <option value="Passeio">Passeio</option>
+      <option value="Cultural">Cultural</option>
+      <option value="Aventura">Aventura</option>
+      <option value="Esqui">Esqui</option>
+      <option value="Gastronomia">Gastronomia</option>
+    </select>
+  </div>
+
+  <input
+    type="submit"
+    value="Salvar alterações da viagem"
+    class="btn-salvar"
+  />
+</form>
+}

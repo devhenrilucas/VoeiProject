@@ -1,0 +1,25 @@
+
+.btn-fechar {
+    color: #fff;
+    background-color: rgb(27, 0, 134);
+    font-weight: bold;
+    padding: 10px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.btn-editar {
+    color: #fff;
+    background-color: rgb(27, 0, 134);
+    font-weight: bold;
+    padding: 10px;
+    cursor: pointer;
+}
+
+.btn-salvar {
+    color: #fff;
+    background-color: rgb(5, 84, 5);
+    padding: 10px;
+    font-size: 15px;
+    cursor: pointer;
+}

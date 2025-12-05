@@ -1,0 +1,52 @@
+<div class="container d-flex flex-column justify-content-center align-items-center">
+    <div class="mb-4 d-flex justify-content-center">
+        <img src="Voei-logo.png" alt="Voei-logo">
+    </div>
+    <div class="card p-4 shadow" style="max-width: 400px; width: 100%; border-radius: 12px;">
+        <div class="text d-flex flex-column align-items-center p-4">
+            <h2>Criar conta</h2>
+            <p>Preencha seus dados</p>
+        </div>
+        <div class="form d-flex gap-2 flex-column">
+            <form class="d-flex flex-column gap-2" [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+                <div class="input-box d-flex flex-column gap-2">
+                    <label for="email">Email</label>
+                    <input type="text" id="email" placeholder="Digite seu usuario" formControlName="email">
+
+                    @if(emailControl?.invalid && (emailControl?.dirty || emailControl?.touched)) {
+                    @if(emailControl?.hasError('required')) {
+                    <p class="error">Email obrigatório!</p>
+                    } @else if(emailControl?.hasError('email')) {
+                    <p class="error">Email inválido!</p>
+                    }
+                    }
+
+                </div>
+                <div class="input-box d-flex flex-column gap-2">
+                    <label for="password">Senha</label>
+                    <input type="password" id="password" formControlName="password" placeholder="Digite seu nome">
+
+                    @if(passwordControl?.invalid && (passwordControl?.dirty || passwordControl?.touched)) {
+                    @if(passwordControl?.hasError('required')) {
+                    <p class="error">Senha obrigatória!</p>
+                    }
+                    }
+                    
+                </div>
+                <div class="btn d-flex justify-content-center align-items-center flex-column p-4 gap-2">
+                    <button class="d-flex justify-content-center align-items-center" style="background-color: #2094f3; 
+                    color: white; 
+                    width: 380px; 
+                    height: 40px;
+                    border-style: none;
+                    border-radius: 7px;
+                    font-size: 1.4rem;" type="submit">Entrar</button>
+                    <div class="register">
+                        Não possui conta? Registre <a style="color: #2094f3;" (click)="goToRegister()">aqui!</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+    </div>
+</div>

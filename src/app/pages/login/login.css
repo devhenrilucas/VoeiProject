@@ -1,0 +1,32 @@
+.input-box {
+    padding-inline: 4px;
+}
+h2 {
+    font-size: 3.6rem;
+    color: var(--dark-blue);
+}
+p {
+    font-size: 1.6rem;
+    color: var(--dark-blue);
+}
+label, input {
+    color: var(--dark-blue);
+    font-size: 1.4rem;
+}
+
+input {
+    border-radius: 5px;
+    border-style: none;
+    border: 1px solid #344256;
+    padding-inline: 4px;
+    height: 40px;
+}
+
+.error {
+    color: var(--error-color);
+}
+
+img {
+    width: 20%;
+    height: 10%;
+}

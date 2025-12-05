@@ -1,0 +1,12 @@
+.cabecalho {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 50px;
+    font-size: 50px;
+}
+
+.material-symbols-outlined {
+    font-size:xx-large;
+}
+

@@ -1,0 +1,14 @@
+.btn-novo {
+    background-color: #0d6efd;
+    color: #fff;
+    justify-content:right;
+    vertical-align: middle;
+    font-size: 18px;
+    display: inline-block;
+}
+
+.btn-fechar {
+    background-color: #0d6efd;
+    color: #fff;
+    font-size: 18px;
+}

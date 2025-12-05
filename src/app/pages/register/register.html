@@ -1,0 +1,102 @@
+<div class="container d-flex flex-column justify-content-center align-items-center p-4">
+    <div class="mb-4 d-flex justify-content-center">
+        <img src="Voei-logo.png" alt="Voei-logo">
+    </div>
+    <div class="card p-4 shadow" style="max-width: 400px; width: 100%; border-radius: 12px;">
+        <div class="text d-flex flex-column align-items-center p-4">
+            <h2>Criar conta</h2>
+            <p>Preencha seus dados</p>
+        </div>
+        <div class="form d-flex flex-column">
+            <form class="d-flex flex-column gap-2" [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+                <div class="input-box d-flex flex-column gap-2">
+                    <label for="user">Username</label>
+                    <input type="text" id="user" placeholder="Digite seu usuario" formControlName="username">
+
+                    @if (usernameControl?.invalid && (usernameControl?.dirty || usernameControl?.touched)) {
+                    @if (usernameControl?.hasError('required')) {
+                    <span class="error">Nome de usuário obrigatório!</span>
+                    } @else if (usernameControl?.hasError('minlength')) {
+                    <span class="error">Nome deve haver mais de 3 caracteres!</span>
+                    } @else if (usernameControl?.hasError('maxlength')) {
+                    <span class="error">Nome deve haver menos de 15 caracteres!</span>
+                    }
+                    }
+
+                </div>
+                <div class="input-box d-flex flex-column gap-2">
+                    <label for="name">Nome</label>
+                    <input type="text" id="name" formControlName="name" placeholder="Digite seu nome">
+
+                    @if (nameControl?.invalid && (nameControl?.dirty || nameControl?.touched)) {
+                    @if(nameControl?.hasError('required')) {
+                    <span class="error">Nome obrigatório!</span>
+                    } @else if (nameControl?.hasError('minlength')) {
+                    <span class="error">Nome deve ter no mínimo 3 caracteres</span>
+                    }
+                    }
+                </div>
+                <div class="input-box d-flex flex-column gap-2">
+                    <label for="email">Email</label>
+                    <input type="text" id="email" formControlName="email" placeholder="Digite seu email">
+
+                    @if (emailControl?.invalid && (emailControl?.dirty || emailControl?.touched)) {
+                    @if (emailControl?.hasError('required')) {
+                    <span class="error">Email obrigatório!</span>
+                    } @else if (emailControl?.hasError('email')) {
+                    <span class="error">Digite um email válido!</span>
+                    }
+                    }
+
+                </div>
+                <div class="input-box d-flex flex-column gap-2">
+                    <label for="password">Senha</label>
+                    <input type="password" id="password" formControlName="password" placeholder="*******">
+
+                    @if (passwordControl?.invalid && (passwordControl?.dirty || passwordControl?.touched)) {
+                    @if (passwordControl?.hasError('required')) {
+                    <span class="error">Senha obrigatória!</span>
+                    } @else if (passwordControl?.hasError('minlength')) {
+                    <span class="error">Senha deve haver pelo menos 8 caracteres!</span>
+                    } @else if (passwordControl?.hasError("maxlength")) {
+                    <span class="error">Senha deve ter no máximo 255 caracteres!</span>
+                    }
+                    }
+
+
+                </div>
+                <div class="input-box d-flex flex-column gap-2">
+                    <label for="confirmPassword">Confirme sua senha</label>
+                    <input type="password" id="confirmPassword" formControlName="confirmPassword" placeholder="*******">
+
+                    @if (confirmPasswordControl?.invalid && (confirmPasswordControl?.dirty ||
+                    confirmPasswordControl?.touched)) {
+                    @if (confirmPasswordControl?.hasError('required')) {
+                    <span class="error">A confirmação é obrigatória!</span>
+                    } @else if (confirmPasswordControl?.hasError('passwordMismatch')) {
+                    <span class="error">As senhas não coincidem!</span>
+                    }
+                    }
+
+                </div>
+                <div class="btn d-flex flex-column justify-content-center align-items-center p-4">
+                    <button class="d-flex justify-content-center align-items-center" style="background-color: #2094f3; 
+                    color: white; 
+                    width: 380px; 
+                    height: 40px;
+                    border-style: none;
+                    border-radius: 7px;
+                    font-size: 1.4rem;" type="submit">Criar conta</button>
+
+                    @if (errorMessage) {
+                    <span class="error">{{errorMessage}}</span>
+                    } @else if (successMessage) {
+                    <span class="succes">{{successMessage}}</span>
+                    }
+
+                </div>
+            </form>
+        </div>
+
+    </div>
+</div>

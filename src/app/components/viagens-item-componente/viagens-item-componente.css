@@ -1,0 +1,40 @@
+.viagem-div {
+    background: #b4e9fc;
+    margin: 5px;
+    padding: 10px 20px;
+    font-size: medium;
+    font-family: Inter;
+    border-radius: 3px;
+}
+
+.viagem-alinhamento {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.botao-excluir {
+    color: black;
+    background-color: rgb(166, 165, 165);
+    font-weight: bold;
+    padding: 3px;
+    cursor: pointer;
+}
+
+.btn-selecionar {
+    color: #fff;
+    background-color: rgb(5, 59, 74);
+    font-weight: bold;
+    padding: 3px;
+    cursor: pointer;
+    display: flex;
+}
+
+.btn-edicao {
+    color: #fff;
+    background-color: rgb(5, 59, 74);
+    font-weight: bold;
+    padding: 3px;
+    cursor: pointer;
+    display: flex;
+}

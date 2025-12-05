@@ -1,0 +1,25 @@
+<h1 class="cabecalho">
+  Gerenciamento de Viagens <span class="material-symbols-outlined"> plane_contrails</span
+  ><link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=plane_contrails"
+  />
+</h1>
+<app-viagens-add-componente (viagemIncluida)="incluirViagem($event)"></app-viagens-add-componente>
+<hr class="hr">
+
+@if(tipoOperacao == 'ALTERAR') {
+  <app-viagens-edit-componente [viagemEscolhida]="viagemSelecionada" (viagemAlterada)="receberViagemAlterada($event)">
+  </app-viagens-edit-componente>
+}
+
+
+<ul>
+  @for (item of viagens; track item) {
+  <app-viagens-item-componente
+   [viagem]="item" 
+  (viagemSelecionada)="receberViagemSelecionada($event)"
+  (tipoOperacao)="receberTipoOperacao($event)">
+  </app-viagens-item-componente>
+}
+</ul>
